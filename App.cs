@@ -1,10 +1,10 @@
-﻿namespace SonarrStreamline;
+﻿using SonarrStreamline.Binaries;
+
+namespace SonarrStreamline;
 
 using FFMpegCore;
-using FFMpegCore.Extensions.Downloader;
-using FFMpegCore.Extensions.Downloader.Enums;
 
-public class App
+public class App(BinaryProvider binaryProvider)
 {
     public async Task<int> Run()
     {
@@ -14,20 +14,12 @@ public class App
             throw new Exception($"Video file does not exist in \"{inputVideoFile}\"");
         }
 
-        Console.WriteLine("Starting subtitle extraction");
-        var binaryFolder = Directory.GetCurrentDirectory();
-        if (!File.Exists(binaryFolder + Path.DirectorySeparatorChar + "ffmpeg.exe") || !File.Exists(binaryFolder + Path.DirectorySeparatorChar + "ffprobe.exe"))
+        Console.WriteLine("Checking for ffmpeg and ffprobe on system");
+        if (!await binaryProvider.AreBinariesAvailable())
         {
+            Console.WriteLine("Binaries not found on system");
             Console.WriteLine("Downloading ffmpeg and ffprobe binaries");
-            var options = new FFOptions
-            {
-                BinaryFolder = binaryFolder
-            };
-            var successList = await FFMpegDownloader.DownloadBinaries(FFMpegVersions.LatestAvailable, FFMpegBinaries.FFMpeg | FFMpegBinaries.FFProbe, options);
-            if (successList.Count != 2)
-            {
-                throw new Exception("Unable to download binaries");
-            }
+            await binaryProvider.DownloadBinaries();
         }
 
         Console.WriteLine("Checking video for subtitles");

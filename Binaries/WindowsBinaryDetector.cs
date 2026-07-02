@@ -1,0 +1,38 @@
+﻿using System.Diagnostics;
+
+namespace SonarrStreamline.Binaries;
+
+public class WindowsBinaryDetector: ISystemBinaryDetector
+{
+    public async Task<bool> HasFfProbeBinaryInPath()
+    {
+        return await CanProcessRunWithoutError("ffprobe", "-version");
+    }
+
+    public async Task<bool> HasFfMpegBinaryInPath()
+    {
+        return await CanProcessRunWithoutError("ffmpeg", "-version");
+    }
+
+    private static async Task<bool> CanProcessRunWithoutError(string processName, string arguments)
+    {
+        try
+        {
+            using var process = Process.Start(new ProcessStartInfo(processName, arguments)
+            {
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            });
+
+            await process!.WaitForExitAsync();
+            
+            return process.ExitCode == 0;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+}
