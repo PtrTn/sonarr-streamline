@@ -14,11 +14,9 @@ public class App(BinaryProvider binaryProvider)
             throw new Exception($"Video file does not exist in \"{inputVideoFile}\"");
         }
 
-        Console.WriteLine("Checking for ffmpeg and ffprobe on system");
         if (!await binaryProvider.AreBinariesAvailable())
         {
-            Console.WriteLine("Binaries not found on system");
-            Console.WriteLine("Downloading ffmpeg and ffprobe binaries");
+            Console.WriteLine("Binaries for ffprobe and ffmpeg not found on system, downloading them instead");
             await binaryProvider.DownloadBinaries();
         }
 

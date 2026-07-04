@@ -4,17 +4,17 @@ using FFMpegCore.Extensions.Downloader.Enums;
 
 namespace SonarrStreamline.Binaries;
 
-public class BinaryProvider(ISystemBinaryDetector systemBinaryDetector)
+public class BinaryProvider(BinaryDetector binaryDetector)
 {
     private readonly string _binaryDirectory = Directory.GetCurrentDirectory();
 
     public async Task<bool> AreBinariesAvailable()
     {
-        if (!await systemBinaryDetector.HasFfProbeBinaryInPath())
+        if (!await binaryDetector.HasFfProbeBinaryInPath())
         {
             return false;
         }
-        if (!await systemBinaryDetector.HasFfMpegBinaryInPath())
+        if (!await binaryDetector.HasFfMpegBinaryInPath())
         {
             return false;
         }
@@ -24,15 +24,6 @@ public class BinaryProvider(ISystemBinaryDetector systemBinaryDetector)
 
     public async Task DownloadBinaries()
     {
-        var ffmpegWindowsPath = _binaryDirectory + Path.DirectorySeparatorChar + "ffmpeg.exe";
-        var ffprobeWindowsPath = _binaryDirectory + Path.DirectorySeparatorChar + "ffprobe.exe";
-        
-        if (File.Exists(ffmpegWindowsPath) && File.Exists(ffprobeWindowsPath))
-        {
-            // Todo: log using injected ConsoleLineLogger
-            return;
-        }
-        
         var options = new FFOptions
         {
             BinaryFolder = _binaryDirectory

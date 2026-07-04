@@ -1,9 +1,8 @@
 ﻿using System.Diagnostics;
-using SonarrStreamline.Platform;
 
 namespace SonarrStreamline.Binaries;
 
-public class LinuxBinaryDetector: ISystemBinaryDetector, IWindowsPlatform
+public class BinaryDetector
 {
     public async Task<bool> HasFfProbeBinaryInPath()
     {
