@@ -28,6 +28,14 @@ if (OperatingSystem.IsLinux())
         .AsSelfWithInterfaces()
         .WithScopedLifetime());
 }
+if (OperatingSystem.IsMacOS())
+{
+    services.Scan(scan => scan
+        .FromAssemblyOf<Program>()
+        .AddClasses(c => c.AssignableTo<IMacPlatform>())
+        .AsSelfWithInterfaces()
+        .WithScopedLifetime());
+}
 
 await using var provider = services.BuildServiceProvider();
 

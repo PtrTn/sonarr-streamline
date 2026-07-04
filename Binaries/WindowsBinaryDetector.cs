@@ -7,12 +7,12 @@ public class WindowsBinaryDetector: ISystemBinaryDetector, IWindowsPlatform
 {
     public async Task<bool> HasFfProbeBinaryInPath()
     {
-        return await CanProcessRunWithoutError("ffprobe", "-version");
+        return await CanProcessRunWithoutError("ffprobe.exe", "-version");
     }
 
     public async Task<bool> HasFfMpegBinaryInPath()
     {
-        return await CanProcessRunWithoutError("ffmpeg", "-version");
+        return await CanProcessRunWithoutError("ffmpeg.exe", "-version");
     }
 
     private static async Task<bool> CanProcessRunWithoutError(string processName, string arguments)
