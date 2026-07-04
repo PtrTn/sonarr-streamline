@@ -21,7 +21,6 @@ public class App(BinaryProvider binaryProvider, SubtitleExtractProcessor subtitl
             await binaryProvider.DownloadBinaries();
         }
 
-        Console.WriteLine("Checking video for subtitles");
         await subtitleExtractProcessor.ExtractSubtitles(inputVideoFile);
 
         Console.WriteLine("Recreating temporary remuxed video without subtitles");

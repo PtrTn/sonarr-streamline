@@ -7,6 +7,8 @@ public class SubtitleExtractProcessor(ConsoleLogger logger)
 {
     public async Task ExtractSubtitles(string inputVideoFile)
     {
+        logger.Log("Checking video for subtitles");
+        
         var videoInfo = await FFProbe.AnalyseAsync(inputVideoFile);
         var subtitleStreams = videoInfo.SubtitleStreams;
         if (subtitleStreams.Count == 0)
@@ -19,12 +21,11 @@ public class SubtitleExtractProcessor(ConsoleLogger logger)
         var stream = subtitleStreams.SingleOrDefault(o => strippableCodecs.Contains(o.CodecName));
         if (stream == null)
         {
-            throw new Exception("No strippable subtitle stream found");
+            logger.Log("No strippable subtitle stream found, proceeding to remuxing without subtitle extraction");
+            return;
         }
 
-        logger.Log($"Selected subtitle stream \"{stream.CodecName}\"");
-
-        logger.Log("Extracting subtitles from video");
+        logger.Log("Extracting subtitle stream \"{stream.CodecName}\" from video");
         var outputSubtitlePath = Path.GetDirectoryName(inputVideoFile) + Path.DirectorySeparatorChar + Path.GetFileNameWithoutExtension(inputVideoFile) + ".en.srt";
         var extractSrtResult = await FFMpegArguments.FromFileInput(inputVideoFile)
             .OutputToFile(outputSubtitlePath, true, options => options
