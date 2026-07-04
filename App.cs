@@ -3,9 +3,11 @@ using SonarrStreamline.Processors;
 
 namespace SonarrStreamline;
 
-using FFMpegCore;
-
-public class App(BinaryProvider binaryProvider, SubtitleExtractProcessor subtitleExtractProcessor)
+public class App(
+    BinaryProvider binaryProvider,
+    SubtitleExtractProcessor subtitleExtractProcessor,
+    RemuxAndStripSubtitleProcessor remuxAndStripSubtitleProcessor
+)
 {
     public async Task<int> Run()
     {
@@ -23,21 +25,7 @@ public class App(BinaryProvider binaryProvider, SubtitleExtractProcessor subtitl
 
         await subtitleExtractProcessor.ExtractSubtitles(inputVideoFile);
 
-        Console.WriteLine("Recreating temporary remuxed video without subtitles");
-        var outputVideoPath = Path.GetDirectoryName(inputVideoFile) + Path.DirectorySeparatorChar + "temp_" + Path.GetFileName(inputVideoFile);
-        var stripVideoResult = await FFMpegArguments
-            .FromFileInput(inputVideoFile, true, options => options
-                .WithCustomArgument("-fflags +genpts"))
-            .OutputToFile(outputVideoPath, true, options => options
-                .WithCustomArgument("-map 0 -map -0:s -c copy"))
-            .ProcessAsynchronously();
-        if (!stripVideoResult) {
-            throw new Exception("Unable to recreate remuxed video without subtitles"); 
-        }
-
-        Console.WriteLine("Overwriting original video by remuxed video without subtitles");
-        File.Move(outputVideoPath, inputVideoFile, true);
-        Console.WriteLine($"Remuxed video without subtitles stored in \"{inputVideoFile}\"");
+        await remuxAndStripSubtitleProcessor.RemuxAndStripSubtitles(inputVideoFile);
 
         return 0;
     }
