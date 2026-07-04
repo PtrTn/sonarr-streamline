@@ -1,10 +1,11 @@
 ﻿using SonarrStreamline.Binaries;
+using SonarrStreamline.Processors;
 
 namespace SonarrStreamline;
 
 using FFMpegCore;
 
-public class App(BinaryProvider binaryProvider)
+public class App(BinaryProvider binaryProvider, SubtitleExtractProcessor subtitleExtractProcessor)
 {
     public async Task<int> Run()
     {
@@ -21,35 +22,7 @@ public class App(BinaryProvider binaryProvider)
         }
 
         Console.WriteLine("Checking video for subtitles");
-        var videoInfo = await FFProbe.AnalyseAsync(inputVideoFile);
-        var subtitleStreams = videoInfo.SubtitleStreams;
-        if (subtitleStreams.Count > 0)
-        {
-            var strippableCodecs = new[]{ "subrip", "ass", "ssa", "webvtt" };
-            var stream = subtitleStreams.SingleOrDefault(o => strippableCodecs.Contains(o.CodecName));
-            if (stream == null)
-            {
-                throw new Exception("No strippable subtitle stream found");
-            }
-
-            Console.WriteLine($"Selected subtitle stream \"{stream.CodecName}\"");
-
-            Console.WriteLine("Extracting subtitles from video");
-            var outputSubtitlePath = Path.GetDirectoryName(inputVideoFile) + Path.DirectorySeparatorChar + Path.GetFileNameWithoutExtension(inputVideoFile) + ".en.srt";
-            var extractSrtResult = await FFMpegArguments.FromFileInput(inputVideoFile)
-                .OutputToFile(outputSubtitlePath, true, options => options
-                    .WithCustomArgument("-map 0:" + stream.Index)
-                )
-                .ProcessAsynchronously();
-            if (!extractSrtResult) {
-                throw new Exception("Unable to extract subtitles from video"); 
-            }
-            Console.WriteLine($"Extracted subtitles to \"{outputSubtitlePath}\"");
-        }
-        else
-        {
-            Console.WriteLine("No subtitles found, continuing without extracting them");
-        }
+        await subtitleExtractProcessor.ExtractSubtitles(inputVideoFile);
 
         Console.WriteLine("Recreating temporary remuxed video without subtitles");
         var outputVideoPath = Path.GetDirectoryName(inputVideoFile) + Path.DirectorySeparatorChar + "temp_" + Path.GetFileName(inputVideoFile);
