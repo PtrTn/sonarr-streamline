@@ -13,7 +13,7 @@ public class App(
     {
         Console.WriteLine("Verifying input video file");
         var inputVideoFile = Environment.GetEnvironmentVariable("sonarr_episodefile_path");
-        if (!File.Exists(inputVideoFile)) {
+        if (string.IsNullOrEmpty(inputVideoFile) || !File.Exists(inputVideoFile)) {
             throw new Exception($"Video file does not exist in \"{inputVideoFile}\"");
         }
 
