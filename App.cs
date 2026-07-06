@@ -1,7 +1,7 @@
-﻿using SonarrStreamline.Binaries;
-using SonarrStreamline.Processors;
+﻿using Core.Binaries;
+using Core.Processors;
 
-namespace SonarrStreamline;
+namespace Core;
 
 public class App(
     BinaryProvider binaryProvider,

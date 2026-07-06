@@ -1,4 +1,4 @@
-﻿namespace SonarrStreamline.Loggers;
+﻿namespace Core.Loggers;
 
 public class ConsoleLogger
 {

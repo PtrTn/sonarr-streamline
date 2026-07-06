@@ -2,7 +2,7 @@
 using FFMpegCore.Extensions.Downloader;
 using FFMpegCore.Extensions.Downloader.Enums;
 
-namespace SonarrStreamline.Binaries;
+namespace Core.Binaries;
 
 public class BinaryProvider(BinaryDetector binaryDetector)
 {

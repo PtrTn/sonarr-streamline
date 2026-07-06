@@ -1,4 +1,4 @@
-﻿namespace SonarrStreamline.Platform;
+﻿namespace Core.Platform;
 
 public interface IMacPlatform: IPlatformSpecific
 {

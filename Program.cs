@@ -1,8 +1,8 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
 using Microsoft.Extensions.DependencyInjection;
-using SonarrStreamline;
-using SonarrStreamline.Platform;
+using Core;
+using Core.Platform;
 
 var services = new ServiceCollection();
 

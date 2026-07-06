@@ -1,6 +1,6 @@
 ﻿using System.Diagnostics;
 
-namespace SonarrStreamline.Binaries;
+namespace Core.Binaries;
 
 public class BinaryDetector
 {

@@ -1,7 +1,7 @@
 ﻿using FFMpegCore;
-using SonarrStreamline.Loggers;
+using Core.Loggers;
 
-namespace SonarrStreamline.Processors;
+namespace Core.Processors;
 
 public class SubtitleExtractProcessor(ConsoleLogger logger)
 {
