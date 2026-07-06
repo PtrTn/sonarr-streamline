@@ -3,7 +3,7 @@ using Core.Processors;
 
 namespace Core;
 
-public class App(
+public class SubtitleExtraction(
     BinaryProvider binaryProvider,
     SubtitleExtractProcessor subtitleExtractProcessor,
     RemuxAndStripSubtitleProcessor remuxAndStripSubtitleProcessor
