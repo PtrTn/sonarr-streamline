@@ -4,6 +4,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Core", "Core\Core.csproj", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Extraction", "Extraction\Extraction.csproj", "{FCCD6E1E-E5F6-4F55-A966-D5C057D8A8F1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Merging", "Merging\Merging.csproj", "{27A129BD-813F-4908-85B1-CD4C1A416B52}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +20,9 @@ Global
 		{FCCD6E1E-E5F6-4F55-A966-D5C057D8A8F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FCCD6E1E-E5F6-4F55-A966-D5C057D8A8F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FCCD6E1E-E5F6-4F55-A966-D5C057D8A8F1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{27A129BD-813F-4908-85B1-CD4C1A416B52}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27A129BD-813F-4908-85B1-CD4C1A416B52}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27A129BD-813F-4908-85B1-CD4C1A416B52}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{27A129BD-813F-4908-85B1-CD4C1A416B52}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

@@ -8,4 +8,4 @@ services.AddScoped<SubtitleExtraction>();
 
 using var provider = services.BuildServiceProvider();
 var app = provider.GetRequiredService<SubtitleExtraction>();
-await app.Run();
+return await app.Run();
