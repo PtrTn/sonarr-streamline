@@ -25,7 +25,7 @@ public class SubtitleExtractProcessor(ConsoleLogger logger)
             return;
         }
 
-        logger.Log("Extracting subtitle stream \"{stream.CodecName}\" from video");
+        logger.Log($"Extracting subtitle stream \"{stream.CodecName}\" from video");
         var outputSubtitlePath = Path.GetDirectoryName(inputVideoFile) + Path.DirectorySeparatorChar + Path.GetFileNameWithoutExtension(inputVideoFile) + ".en.srt";
         var extractSrtResult = await FFMpegArguments.FromFileInput(inputVideoFile)
             .OutputToFile(outputSubtitlePath, true, options => options
