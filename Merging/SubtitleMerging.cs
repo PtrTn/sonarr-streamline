@@ -8,4 +8,4 @@ services.AddScoped<SubtitleMerging>();
 
 using var provider = services.BuildServiceProvider();
 var app = provider.GetRequiredService<SubtitleMerging>();
-return await app.Run();
+return await app.Run(args);
