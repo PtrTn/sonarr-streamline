@@ -6,6 +6,21 @@ public static class Muxer
 {
     public static async Task MuxAsync(
         string originalVideoPath,
+        string muxedVideoPath
+    )
+    {
+        var arguments = FFMpegArguments.FromFileInput(originalVideoPath);
+        await arguments
+            .OutputToFile(muxedVideoPath, true, options =>
+            {
+                options.WithCustomArgument("-map 0");
+                options.WithCustomArgument("-c copy");
+            })
+            .ProcessAsynchronously();
+    }
+        
+    public static async Task MuxAsync(
+        string originalVideoPath,
         string muxedVideoPath,
         IEnumerable<SubtitleTrack> subtitleTracks)
     {

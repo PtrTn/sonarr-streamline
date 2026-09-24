@@ -12,7 +12,7 @@ public class SubtitleMerging(
         var videoPath = args[0];
         if (!File.Exists(videoPath))
         {
-            Console.WriteLine("Movie not found");
+            Console.WriteLine("Video file not found");
             return -1;
         }
         if (Path.GetExtension(videoPath) != ".mkv")
