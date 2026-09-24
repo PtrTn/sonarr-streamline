@@ -3,8 +3,9 @@
 namespace Core;
 
 public class VideoMuxing(
-    BinaryProvider binaryProvider
-    )
+    BinaryProvider binaryProvider,
+    FileRenamer fileRenamer
+)
 {
     public async Task<int> Run(string[] args)
     {
@@ -41,6 +42,10 @@ public class VideoMuxing(
         await Muxer.MuxAsync(videoPath, muxedVideoPath);
 
         Console.WriteLine($"Done muxing video file: {muxedVideoPath}");
+
+        fileRenamer.RenameAndOverwrite(muxedVideoPath, videoPath);
+        
+        Console.WriteLine($"Replaced original video file at: {videoPath} with muxed file");
         
         return 0;
     }
